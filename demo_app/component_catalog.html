@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shared Component Catalog</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #f7f8fa;
+        --surface: #ffffff;
+        --text: #1f2933;
+        --muted: #52616b;
+        --border: #d8dee9;
+        --accent: #0f766e;
+        --accent-strong: #115e59;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      main {
+        width: min(1040px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0;
+      }
+
+      header {
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+        line-height: 1.2;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+      }
+
+      h2 {
+        margin: 0 0 16px;
+        font-size: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 14px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      input {
+        width: 100%;
+        margin-top: 6px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 10px 12px;
+        color: var(--text);
+        font-size: 15px;
+      }
+
+      button {
+        width: 100%;
+        border: 0;
+        border-radius: 6px;
+        background: var(--accent);
+        color: #ffffff;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 700;
+        padding: 11px 14px;
+      }
+
+      button:hover {
+        background: var(--accent-strong);
+      }
+
+      #success-message {
+        min-height: 22px;
+        margin-top: 14px;
+        color: var(--accent-strong);
+        font-weight: 700;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--border);
+        padding: 12px 10px;
+        text-align: left;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 760px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Shared Component Catalog</h1>
+        <p>Portfolio-safe simulation of a unified component platform validated with Selenium and PostgreSQL.</p>
+      </header>
+
+      <div class="workspace">
+        <section aria-labelledby="registration-title">
+          <h2 id="registration-title">Register Component</h2>
+          <form id="component-form">
+            <label>
+              Component name
+              <input id="component-name" name="component-name" value="ConsentBanner" />
+            </label>
+            <label>
+              Product area
+              <input id="product-area" name="product-area" value="Privacy Platform" />
+            </label>
+            <label>
+              Compliance status
+              <input id="compliance-status" name="compliance-status" value="Approved" />
+            </label>
+            <button id="register-component" type="submit">Register</button>
+            <div id="success-message" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section aria-labelledby="catalog-title">
+          <h2 id="catalog-title">Component Inventory</h2>
+          <table id="component-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Product Area</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ConsentBanner</td>
+                <td>Privacy Platform</td>
+                <td>Approved</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const form = document.querySelector("#component-form");
+      const tableBody = document.querySelector("#component-table tbody");
+      const successMessage = document.querySelector("#success-message");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const name = document.querySelector("#component-name").value.trim();
+        const productArea = document.querySelector("#product-area").value.trim();
+        const complianceStatus = document.querySelector("#compliance-status").value.trim();
+
+        const row = document.createElement("tr");
+        [name, productArea, complianceStatus].forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+        tableBody.appendChild(row);
+
+        successMessage.textContent = `${name} registered successfully`;
+      });
+    </script>
+  </body>
+</html>

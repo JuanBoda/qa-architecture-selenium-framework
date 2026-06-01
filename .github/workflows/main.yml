@@ -1,0 +1,67 @@
+name: QA Architecture Selenium Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: user_test
+          POSTGRES_PASSWORD: password_test
+          POSTGRES_DB: test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U user_test -d test_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Initialize Database
+        run: |
+          PGPASSWORD=password_test psql -h localhost -U user_test -d test_db -f database/init.sql
+        env:
+          PGPASSWORD: password_test
+
+      - name: Run Selenium Tests (Headless)
+        run: |
+          pytest --headless --html=report.html --self-contained-html
+        env:
+          DB_HOST: localhost
+          DB_NAME: test_db
+          DB_USER: user_test
+          DB_PASS: password_test
+          DB_PORT: "5432"
+
+      - name: Upload Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-report
+          path: report.html
