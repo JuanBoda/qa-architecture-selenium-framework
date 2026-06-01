@@ -7,6 +7,7 @@ class DatabaseHandler:
     """
     Handles PostgreSQL connections and queries used by the test suite.
     """
+
     def __init__(self):
         self.conn = psycopg2.connect(
             host=db_config.host,

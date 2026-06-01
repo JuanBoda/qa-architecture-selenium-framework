@@ -1,10 +1,12 @@
-import pytest
 import os
 from pathlib import Path
+
+import pytest
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
+
 from database.db_handler import DatabaseHandler
 
 
@@ -23,6 +25,7 @@ def db():
     handler = DatabaseHandler()
     yield handler
     handler.close()
+
 
 @pytest.fixture(scope="function")
 def driver(request):
