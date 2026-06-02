@@ -1,22 +1,39 @@
 # QA Architecture Selenium Framework
 
-Portfolio project inspired by work performed as a QA Tester within an Architecture Team at Globant. The goal is to demonstrate an automation framework with Python, Selenium, PostgreSQL, and CI/CD focused on validating a unified component platform.
+![CI](https://github.com/JuanBoda/qa-architecture-selenium-framework/actions/workflows/main.yml/badge.svg)
 
-This repository is a safe public simulation: it does not contain proprietary code, real credentials, business data, or internal flows from previous employers.
+Portfolio project that demonstrates a QA automation framework with Python, Selenium, Pytest, PostgreSQL, Docker, and GitHub Actions.
 
-## Context
+The project is based on a safe public simulation of work performed in a QA Architecture context. It does not contain proprietary code, real credentials, business data, or internal flows from previous employers.
 
-In a shared component platform, the challenge is not validating a single isolated screen. The goal is to ensure reusable components behave consistently across products and that their status is correctly recorded in the backend.
+## Purpose
 
-This project represents that scenario with a `Shared Component Catalog`: a local HTML mini app that allows reusable components to be registered and their persistence to be validated in PostgreSQL.
+The goal is to validate a shared component platform from two angles:
+
+- UI behavior: reusable components should behave consistently in the browser.
+- Data integrity: component information should be correctly persisted in PostgreSQL.
+
+The demo app is a local `Shared Component Catalog`, built as a simple HTML interface so the focus stays on the automation architecture rather than on application complexity.
+
+## My Role
+
+In this project I focused on:
+
+- Designing the test automation structure.
+- Creating Page Object and Component Object abstractions.
+- Connecting UI actions with database validations.
+- Preparing a repeatable local setup with Docker Compose.
+- Adding a GitHub Actions pipeline that runs the suite and uploads an HTML report.
+- Documenting the architecture and test strategy.
 
 ## What It Demonstrates
 
-- Page Object Model architecture with an additional Component Object layer.
-- Selenium WebDriver for UI validation.
-- Pytest fixtures for reusable browser and database setup.
-- Data integrity validation with SQL and PostgreSQL.
-- GitHub Actions pipeline with ephemeral infrastructure and an HTML report.
+- Page Object Model architecture.
+- Component-level abstractions for reusable UI elements.
+- Selenium WebDriver browser automation.
+- Pytest fixtures for browser and database setup.
+- PostgreSQL validation through SQL queries.
+- CI execution with GitHub Actions and test report artifacts.
 
 ## Structure
 
@@ -68,6 +85,8 @@ pytest --headless --html=report.html --self-contained-html
 - [Architecture](docs/architecture.md)
 - [Test Strategy](docs/test-strategy.md)
 
-## CV Alignment
+## Portfolio Notes
 
-This project supports the Globant experience described in my CV: designing and implementing automated frameworks with Python and Selenium for a unified component platform, integrating test suites into CI/CD, and validating data integrity with SQL/PostgreSQL.
+This repository supports the QA Automation experience described in my CV: framework design, Selenium automation, CI/CD execution, and SQL/PostgreSQL validation.
+
+It is intentionally public and simplified. The value is in the structure, testing approach, documentation, and evidence of execution rather than in reproducing any private business system.
